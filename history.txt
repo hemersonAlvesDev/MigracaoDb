@@ -1,0 +1,7 @@
+  Id CommandLine
+  -- -----------
+   1 ni docker-compose.yml
+   2 notepad docker-compose.yml
+   3 docker compose up -d
+   4 notepad docker-compose.yml
+   5 docker compose up -d

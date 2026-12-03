@@ -1,0 +1,34 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2019-latest
+    container_name: mssql_temp
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Devswccr@12345678"
+    ports:
+      - "1433:1433"
+    volumes:
+      - ./:/var/opt/mssql/backup
+    networks:
+      - migracao_net
+
+  postgres:
+    image: postgres:19
+    container_name: pg_destino
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "devs1234"
+      POSTGRES_DB: clinica_medica_avancada_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - migracao_net
+
+volumes:
+  pgdata:
+
+networks:
+  migracao_net:
+    driver: bridge
