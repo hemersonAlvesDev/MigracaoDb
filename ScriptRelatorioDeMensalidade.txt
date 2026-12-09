@@ -1,0 +1,12 @@
+	SELECT 
+		tp.nome_plano AS Plano,
+		tp.valor_mensalidade AS Mensalidade,
+		COUNT(DISTINCT p.cpf) AS Qtd_Titulares,
+		COUNT(DISTINCT d.id_dependente) AS Qtd_Dependentes,
+		COUNT(DISTINCT p.cpf) * tp.valor_mensalidade AS Receita_Mensal_Titulares
+	FROM dbo.TipoPlano tp
+	LEFT JOIN dbo.paciente p ON tp.id_plano = p.id_plano
+	LEFT JOIN dbo.Dependente d ON p.cpf = d.cpf_titular
+	GROUP BY tp.nome_plano, tp.valor_mensalidade
+	ORDER BY Receita_Mensal_Titulares DESC;
+	GO

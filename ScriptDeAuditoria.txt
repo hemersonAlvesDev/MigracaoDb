@@ -1,0 +1,16 @@
+	SELECT 
+		Entidade,
+		Quantidade,
+		SUM(Quantidade) OVER() AS Total_Geral_Registros
+	FROM (
+		SELECT '1. Tipos de Planos'		AS Entidade, COUNT(1) AS Quantidade FROM dbo.TipoPlano
+		UNION ALL
+		SELECT '2. Médicos'		AS Entidade, COUNT(1) AS Quantidade FROM dbo.Medico
+		UNION ALL
+		SELECT '3. Dependentes'		AS Entidade, COUNT(1) AS Quantidade FROM dbo.Dependente
+		UNION ALL
+		SELECT '4. Pacientes Titulares'		AS Entidade, COUNT(1) AS Quantidade FROM dbo.Paciente
+		UNION ALL
+		SELECT '5. Consultas'		AS Entidade, COUNT(1) AS Quantidade FROM dbo.Consulta
+	) AS AuditoriaVolumetrica;
+	GO

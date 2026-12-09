@@ -1,0 +1,24 @@
+SELECT
+	c.cod_consulta,
+	c.data_hora,
+	CASE
+		WHEN c.cpf_paciente IS NOT NULL THEN 'Titular'
+		ELSE 'Dependente'
+	END AS Tipo_Atendido,
+	COALESCE(p_tit.nome, dep.nome) AS Nome_Atendido,
+	tit_plano.nome_plano AS Plano_Vinculado,
+	c.valor_consulta AS Valor_Cobrado,
+	tit_plano.limite_cobertura_consulta AS Teto_Plano,
+	CASE
+		WHEN c.valor_consulta > tit_plano.limite_cobertura_consulta
+		THEN c.valor_consulta - tit_plano.limite_cobertura_consulta
+		ELSE 0.00
+	END AS Coparticipacao_Paciente
+FROM dbo.Consulta c
+LEFT JOIN dbo.Paciente p_tit ON c.cpf_paciente = p_tit.cpf
+LEFT JOIN dbo.Dependente dep ON c.id_dependente = dep.id_dependente
+LEFT JOIN dbo.Paciente p_resp ON dep.cpf_titular = p_resp.cpf
+INNER JOIN dbo.TipoPlano tit_plano
+	ON tit_plano.id_plano = COALESCE(p_tit.id_plano, p_resp.id_plano)
+ORDER BY Coparticipacao_Paciente DESC, c.data_hora;
+GO

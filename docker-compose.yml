@@ -1,10 +1,10 @@
 services:
   sqlserver:
     image: mcr.microsoft.com/mssql/server:2019-latest
-    container_name: mssql_temp
+    container_name: mssql_atual
     environment:
       ACCEPT_EULA: "Y"
-      MSSQL_SA_PASSWORD: "Devswccr@12345678"
+      MSSQL_SA_PASSWORD: "Devswcc@12345678"
     ports:
       - "1433:1433"
     volumes:
@@ -13,18 +13,18 @@ services:
       - migracao_net
 
   postgres:
-    image: postgres:19
-    container_name: pg_destino
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: "devs1234"
-      POSTGRES_DB: clinica_medica_avancada_db
-    ports:
-      - "5433:5432"
-    volumes:
-      - pgdata:/var/lib/postgresql/data
-    networks:
-      - migracao_net
+      image: postgres:16
+      container_name: pg_destino
+      environment:
+        POSTGRES_USER: postgres
+        POSTGRES_PASSWORD: "D3VSwcc!"
+        POSTGRES_DB: banco_destino
+      ports:
+        - "5433:5432" 
+      volumes:
+        - pgdata:/var/lib/postgresql/data
+      networks:
+        - migracao_net
 
 volumes:
   pgdata:

@@ -1,0 +1,10 @@
+	SELECT
+		m.especialidade AS Especialidades,
+		COUNT(DISTINCT m.crm) AS Qtd_Medicos,
+		COUNT(c.cod_consulta) AS Total_Consultas,
+		COALESCE(SUM(c.valor_consulta), 0.00) AS Faturamento_Consultas
+	FROM dbo.Medico m
+	LEFT JOIN dbo.Consulta c ON m.crm = c.crm_medico 
+	GROUP BY m.especialidade
+	ORDER BY Faturamento_Consultas DESC;
+	GO
