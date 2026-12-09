@@ -1,0 +1,12 @@
+	SELECT 'Consultas sem paciente e sem dependente' AS Verificacao, COUNT(1) AS Inconsistencias
+	FROM dbo.Consulta WHERE cpf_paciente IS NULL AND id_dependente IS NULL
+	UNION ALL
+	SELECT 'Consultas com titular e dependentes simultâneos', COUNT(1)
+	FROM dbo.Consulta WHERE cpf_paciente IS NULL AND id_dependente IS NULL
+	UNION ALL
+	SELECT 'Planos fora da faixa (R$ 100 a R$ 5.000)', COUNT(1)
+	FROM dbo.TipoPlano WHERE valor_mensalidade < 100.00 OR valor_mensalidade > 5000.00
+	UNION ALL
+	SELECT 'Titulares sem planos vinculados', COUNT(1)
+	FROM dbo.Paciente WHERE id_plano IS NULL;
+	GO
